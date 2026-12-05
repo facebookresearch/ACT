@@ -292,6 +292,13 @@ class ModelUnitTests(BaseTestCase):
         ci_model.get_ci("JAPAN", year=2020)
         ci_model.get_ci("China")  # make sure default year works
 
+        # a year past the data is extrapolated for any capitalization
+        future = max(ci_model.carbon_data["usa"]) + 1
+        self.assertAlmostEqual(
+            ci_model.get_ci("USA", year=future),
+            ci_model.get_ci("usa", year=future),
+        )
+
         # spot check source membership and that they properly fetch
         expected_sources = [
             "coal",
