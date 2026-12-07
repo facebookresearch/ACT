@@ -153,6 +153,18 @@ In addition to the architectural carbon model, it is crucial to have use-case de
 As examples we have provided two comparisons with ACT against life cycle analyses (LCA's). The first with Fairphone 3 and the second with the Dell R740 LCA's.
 You can find some of the sample bill of materials for these analyses in the `act/boms` directory.
 
+### Operational carbon with hourly grid data
+
+This example is separate from the two LCA comparisons. ACT's operational model uses one yearly carbon intensity per region. `scripts/hourly_operational_carbon.py` compares that value with an hourly grid series for one device, using either a power trace or a constant power. A sample week of EIA-930 data for four US grids and the modelled power of an H100 serving an LLM are in `assets/examples/hourly_operational_carbon`:
+
+```bash
+python scripts/hourly_operational_carbon.py --op-year 2024 \
+    --ci-csv assets/examples/hourly_operational_carbon/eia930_2024-05-12_week.csv --ci-column CAISO \
+    --power-csv assets/examples/hourly_operational_carbon/h100_llm_serving_2024-05-12_week.csv
+```
+
+When no power log is available, pass a constant power with `--op-power "450 W"`. `--help` describes the input formats.
+
 # Link to the Paper
 To read the paper please visit these links:
 * [ACT3](https://arxiv.org/abs/2606.16889)
