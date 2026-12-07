@@ -153,7 +153,7 @@ class CIModel:
                     ci = entity_data[self.default_year]
                 elif year not in entity_data:
                     # if the year doesn't exist, extrapolate the value based on a linear interpolation
-                    ci = self.extrapolate(entity, year)
+                    ci = self.extrapolate(_entity, year)
                 else:
                     ci = entity_data[year]
 
